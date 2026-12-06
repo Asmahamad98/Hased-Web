@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asma Hamad — Portfolio</title>
+<title>Asma Hamad — Senior Graphic Designer | Portfolio</title>
 <meta name="description" content="Portfolio of Asma Hamad, graphic designer and visual content creator based in Amman, Jordan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%B6%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="assets/me/hasd-logo.png">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
 
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <a href="#home" class="brand">Asma Hamad</a>
+    <a href="#home" class="brand"><img src="assets/me/hasd-logo.png" alt="Hasd" class="brand-logo"> Asma Hamad</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -25,6 +25,7 @@
       <a href="#home" class="nav-link" data-i18n="nav.home">Home</a>
       <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
       <a href="#hasad" class="nav-link" data-i18n="nav.hasad">Hasad</a>
+      <a href="#dahlaki" class="nav-link" data-i18n="nav.dahlaki">Al-Dahlaki</a>
       <a href="#movetco" class="nav-link" data-i18n="nav.movetco">Movetco</a>
       <a href="#lemar" class="nav-link" data-i18n="nav.lemar">Lemar Lighting</a>
       <a href="#other" class="nav-link" data-i18n="nav.other">Other Works</a>
@@ -40,7 +41,8 @@
   <section id="home" class="hero">
     <div class="hero-texture" aria-hidden="true"></div>
     <div class="hero-inner">
-      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Graphic Designer · Video Maker · Programmer</p>
+      <div class="hero-photo reveal"><img src="assets/me/asma.png" alt="Asma Hamad"></div>
+      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Senior Graphic Designer · Packaging · Social Media & Video · Claude AI</p>
       <h1 class="hero-title reveal">
         <span class="line">Asma</span>
         <span class="line accent">Hamad</span>
@@ -50,6 +52,10 @@
         <span class="meta-pill">📍 <span data-i18n="hero.location">Amman, Jordan</span></span>
         <span class="meta-pill available"><i class="dot"></i> <span data-i18n="hero.available">Available for freelance & full-time work</span></span>
         <span class="meta-pill">🌍 <span data-i18n="hero.relocate">Open to relocating to any country</span></span>
+      </div>
+      <div class="hero-actions reveal">
+        <a class="btn-primary" href="assets/me/Asma-Hamad-CV.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Download my CV</a>
+        <a class="btn-ghost" href="#dahlaki" data-i18n="hero.latest">See my latest work</a>
       </div>
       <div class="hero-scroll reveal">
         <a href="#about" aria-label="Scroll down"><span></span></a>
@@ -72,12 +78,22 @@
           <li data-i18n="about.skill5">Motion Graphics & Video</li>
           <li data-i18n="about.skill6">Line Art & Illustration</li>
           <li data-i18n="about.skill7">Programming</li>
+          <li data-i18n="about.skill8">Product Photography</li>
+          <li class="skill-hl" data-i18n="about.skill9">Claude AI — advanced user & trainer</li>
         </ul>
       </div>
       <div class="about-stats reveal">
         <div class="stat-card">
           <span class="stat-num">2018</span>
           <span class="stat-label" data-i18n="about.stat1">Where it started</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">5+</span>
+          <span class="stat-label" data-i18n="about.stat2">Years designing packaging, social media & web</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">100%</span>
+          <span class="stat-label" data-i18n="about.stat3">of Al-Dahlaki's content shot, edited & designed by me</span>
         </div>
       </div>
     </div>
@@ -91,15 +107,23 @@
       <p class="section-desc reveal" data-i18n="hasad.desc">Hasad designs prints that help you get through your day in a positive way — daily planners, memorization trackers, dhikr journals, kids' learning booklets, and stickers. Hasad isn't just a design page, it's my own project, born from my passion for design and packaging — I handle everything myself: concept, package design, product photography, and content.</p>
       <p class="ownership-note reveal" data-i18n="hasad.ownership">Every design shown below — the branding, layouts, illustrations, and packaging — is my own original work for Hasad.</p>
 
-      <h3 class="sub-title reveal" data-i18n="common.fromBehance">From my Behance project</h3>
-      <div class="gallery" id="gallery-hasad-behance"></div>
-      <a class="external-link reveal" href="https://www.behance.net/gallery/252237031/HASED-" target="_blank" rel="noopener" data-i18n="common.viewProject">View the full project on Behance ↗</a>
-
-      <h3 class="sub-title reveal" data-i18n="hasad.fromArchive">From the archive — by product type</h3>
-      <div id="hasad-root" data-manifest="assets/hasad/manifest.json" data-base="assets/hasad/">
-        <p class="gallery-loading" data-i18n="common.loading">Loading works…</p>
-      </div>
+      <div class="project-grid" data-client="hasad"></div>
       <a class="external-link reveal" href="https://www.instagram.com/7a9ied/" target="_blank" rel="noopener" data-i18n="hasad.followInstagram">Follow Hasad on Instagram ↗</a>
+    </div>
+  </section>
+
+  <!-- AL-DAHLAKI -->
+  <section id="dahlaki" class="portfolio-section theme-dahlaki">
+    <div class="section-inner">
+      <img class="client-logo reveal" src="assets/dahlaki/logo.png" alt="Al-Dahlaki Group logo">
+      <p class="kicker reveal" data-i18n="dahlaki.kicker">02 — Snack Brands: Packaging, Social Media & Video</p>
+      <h2 class="section-title reveal" data-i18n="dahlaki.title">Al-Dahlaki Group Works</h2>
+      <p class="section-desc reveal" data-i18n="dahlaki.desc">Al-Dahlaki Group produces Box Chips, Rannan Popcorn and Juice Box. As Marketing & Design Supervisor I designed the Juice Box packaging line and created the brands' entire social presence — concepts, product photography, video shooting, editing, design and copy — plus Meta ad campaigns. I also trained the team to use Claude AI in their daily work.</p>
+      <p class="ownership-note reveal" data-i18n="dahlaki.ownership">All photography, videography, editing and content on @aldahlaki.group were made by me.</p>
+
+      <div class="project-grid" data-client="dahlaki"></div>
+      <a class="external-link reveal" href="https://www.instagram.com/aldahlaki.group/" target="_blank" rel="noopener" data-i18n="dahlaki.instagram">See all posts, reels & highlights on Instagram @aldahlaki.group ↗</a>
+      <a class="external-link reveal" href="https://www.behance.net/asmaaomargffae" target="_blank" rel="noopener" data-i18n="common.behanceProfile">More on my Behance ↗</a>
     </div>
   </section>
 
@@ -110,14 +134,9 @@
       <h2 class="section-title reveal" data-i18n="movetco.title">Movetco Works</h2>
       <p class="section-desc reveal" data-i18n="movetco.desc">A global manufacturer of veterinary medicines and agricultural pesticides. I worked on product packaging, labels, datasheets, diecut structural design, mockups, and social media marketing content.</p>
 
-      <h3 class="sub-title reveal" data-i18n="common.fromBehance">From my Behance project</h3>
-      <div class="gallery" id="gallery-movetco-behance"></div>
-      <a class="external-link reveal" href="https://www.behance.net/gallery/222879897/Some-of-my-work-at-MOVETCO" target="_blank" rel="noopener" data-i18n="common.viewProject">View the full project on Behance ↗</a>
-      <a class="external-link reveal" href="https://www.behance.net/gallery/252239225/My-Work-at-MOVETCO" target="_blank" rel="noopener" data-i18n="common.viewProject2">View more work on Behance ↗</a>
-
-      <div id="movetco-local-root" data-manifest="assets/movetco-local/manifest.json" data-base="assets/">
-        <p class="gallery-loading" data-i18n="common.loading">Loading works…</p>
-      </div>
+      <div class="project-grid" data-client="movetco"></div>
+      <a class="external-link reveal" href="https://www.behance.net/gallery/259544545/Veterinary-Packaging-Mockups-MOVETCO" target="_blank" rel="noopener" data-i18n="common.viewProject">View the full project on Behance ↗</a>
+      <a class="external-link reveal" href="https://www.behance.net/gallery/259544593/Labels-Datasheets-Line-Art-MOVETCO" target="_blank" rel="noopener" data-i18n="common.viewProject2">View more work on Behance ↗</a>
     </div>
   </section>
 
@@ -130,8 +149,8 @@
       <h2 class="section-title reveal" data-i18n="lemar.title">Lemar Lighting Works</h2>
       <p class="section-desc reveal" data-i18n="lemar.desc">A company specialized in lighting, for which I designed a visual identity for its products alongside promotional video work highlighting every detail.</p>
 
-      <div class="gallery" id="gallery-lemar-behance"></div>
-      <a class="external-link reveal" href="https://www.behance.net/gallery/221459279/Some-of-my-work-at-Lemar-Lighting-Company" target="_blank" rel="noopener" data-i18n="common.viewProject">View the full project on Behance ↗</a>
+      <div class="project-grid" data-client="lemar"></div>
+      <a class="external-link reveal" href="https://www.behance.net/gallery/259544721/Lemar-Lighting-Product-Visuals-Ads" target="_blank" rel="noopener" data-i18n="common.viewProject">View the full project on Behance ↗</a>
 
       <a class="video-card reveal" href="https://www.behance.net/gallery/221459925/Some-of-the-video-works-of-Lemar-Lighting-Company" target="_blank" rel="noopener">
         <img src="https://mir-s3-cdn-cf.behance.net/projects/404/27d486221459925.67d480b0d943c.jpg" alt="Lemar Lighting video works" loading="lazy">
@@ -158,11 +177,15 @@
       <h2 class="reveal" data-i18n="contact.title">Let's build something great together</h2>
       <p class="reveal" data-i18n="contact.desc">Currently available for freelance and full-time work — reach out through any of the channels below.</p>
       <div class="contact-links reveal">
+        <a href="mailto:asmaaomargamar@gmail.com">✉️ asmaaomargamar@gmail.com</a>
         <a href="tel:+962799470806">📞 +962 79 947 0806</a>
         <a href="https://wa.me/962799470806" target="_blank" rel="noopener">💬 WhatsApp: +962 79 947 0806</a>
         <a href="https://www.behance.net/asmaaomargffae" target="_blank" rel="noopener">Behance ↗</a>
         <a href="https://www.linkedin.com/in/asma-hamad-aba310294/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://www.instagram.com/7a9ied/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.instagram.com/7a9ied/" target="_blank" rel="noopener">Instagram — Hasd ↗</a>
+        <a href="https://hasd.shop" target="_blank" rel="noopener">hasd.shop ↗</a>
+        <a href="https://www.instagram.com/aldahlaki.group/" target="_blank" rel="noopener">Instagram — Al-Dahlaki work ↗</a>
+        <a href="assets/me/Asma-Hamad-CV.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Download my CV</a>
       </div>
     </div>
   </section>
@@ -173,6 +196,20 @@
   <p data-i18n="footer.text">© 2026 Asma Hamad — all rights reserved to the owners of the showcased work.</p>
 </footer>
 
+<div class="pviewer" id="pviewer" aria-hidden="true">
+  <button class="pv-close" id="pvClose" aria-label="Close">✕</button>
+  <article class="pv-inner">
+    <header class="pv-head">
+      <p class="pv-by">Asma Hamad</p>
+      <h2 class="pv-title" id="pvTitle"></h2>
+      <p class="pv-desc" id="pvDesc"></p>
+      <a class="pv-behance" id="pvBehance" target="_blank" rel="noopener" data-i18n="common.viewProject">View the full project on Behance ↗</a>
+    </header>
+    <div class="pv-modules" id="pvModules"></div>
+    <nav class="pv-next" id="pvNext"></nav>
+  </article>
+</div>
+
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
   <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous">‹</button>
@@ -181,6 +218,8 @@
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/data-dahlaki.js"></script>
+<script src="js/projects.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
