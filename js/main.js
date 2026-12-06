@@ -167,6 +167,96 @@ function renderGallery(containerId, items){
   });
 }
 
+function renderReels(containerId, items){
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  items.forEach(({src, poster}) => {
+    const v = document.createElement('video');
+    v.src = src; v.poster = poster; v.muted = true; v.loop = true; v.playsInline = true;
+    v.preload = 'none'; v.controls = true; v.className = 'reel';
+    v.addEventListener('mouseenter', () => { v.play().catch(()=>{}); });
+    v.addEventListener('mouseleave', () => { v.pause(); });
+    el.appendChild(v);
+  });
+}
+
+
+// ===== Behance-style projects: cards + project viewer =====
+const pv = document.getElementById('pviewer');
+let pvList = [], pvIndex = 0;
+function L(){ return (typeof window.getCurrentLang === 'function') ? window.getCurrentLang() : 'en'; }
+function pTitle(p){ return L() === 'ar' ? (p.title_ar || p.title_en) : p.title_en; }
+function pDesc(p){ return L() === 'ar' ? (p.desc_ar || p.desc_en) : p.desc_en; }
+
+function renderProjects(){
+  if (typeof PROJECTS === 'undefined') return;
+  document.querySelectorAll('.project-grid').forEach(grid => {
+    const list = PROJECTS[grid.dataset.client] || [];
+    grid.innerHTML = '';
+    list.forEach((p, i) => {
+      const a = document.createElement('button');
+      a.type = 'button'; a.className = 'project-card';
+      a.innerHTML = `<span class="pc-img"><img src="${p.cover}" alt="" loading="lazy"></span>
+        <span class="pc-meta"><span class="pc-title"></span><span class="pc-count"></span></span>`;
+      a.querySelector('img').alt = pTitle(p);
+      a.querySelector('.pc-title').textContent = pTitle(p);
+      const n = p.modules.length;
+      a.querySelector('.pc-count').textContent = L() === 'ar' ? `${n} عمل · اضغط للعرض` : `${n} pieces · view project`;
+      a.addEventListener('click', () => openProject(list, i));
+      grid.appendChild(a);
+    });
+  });
+}
+
+function openProject(list, i){
+  pvList = list; pvIndex = i; const p = list[i];
+  document.getElementById('pvTitle').textContent = pTitle(p);
+  document.getElementById('pvDesc').textContent = pDesc(p);
+  const bh = document.getElementById('pvBehance');
+  if (p.behance){ bh.href = p.behance; bh.style.display = ''; } else { bh.style.display = 'none'; }
+  const mods = document.getElementById('pvModules'); mods.innerHTML = '';
+  const imgs = p.modules.filter(m => m.type === 'img').map(m => m.src);
+  let videoWrap = null, gridWrap = null;
+  p.modules.forEach(m => {
+    if (m.type === 'img'){
+      const fig = document.createElement('figure');
+      fig.className = 'pv-mod' + (m.board ? ' is-board' : ' is-single');
+      const img = document.createElement('img'); img.src = m.src; img.loading = 'lazy'; img.alt = pTitle(p);
+      img.addEventListener('click', () => openLightbox(imgs, imgs.indexOf(m.src)));
+      fig.appendChild(img);
+      if (m.board){ gridWrap = null; mods.appendChild(fig); }
+      else {
+        if (!gridWrap){ gridWrap = document.createElement('div'); gridWrap.className = 'pv-grid'; mods.appendChild(gridWrap); }
+        gridWrap.appendChild(fig);
+      }
+    } else if (m.type === 'video'){
+      if (!videoWrap){ videoWrap = document.createElement('div'); videoWrap.className = 'pv-videos'; mods.appendChild(videoWrap); }
+      const v = document.createElement('video');
+      v.src = m.src; v.poster = m.poster; v.controls = true; v.playsInline = true; v.preload = 'none'; v.loop = true;
+      videoWrap.appendChild(v);
+    }
+  });
+  const nx = document.getElementById('pvNext'); nx.innerHTML = '';
+  if (list.length > 1){
+    const q = list[(i + 1) % list.length];
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pv-next-btn';
+    b.innerHTML = `<img src="${q.cover}" alt=""><span><small>${L()==='ar'?'المشروع التالي':'Next project'}</small><strong></strong></span>`;
+    b.querySelector('strong').textContent = pTitle(q);
+    b.addEventListener('click', () => openProject(list, (i + 1) % list.length));
+    nx.appendChild(b);
+  }
+  pv.classList.add('open'); pv.setAttribute('aria-hidden', 'false'); pv.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeProject(){
+  pv.classList.remove('open'); pv.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+  pv.querySelectorAll('video').forEach(v => v.pause());
+}
+document.getElementById('pvClose').addEventListener('click', closeProject);
+pv.addEventListener('click', e => { if (e.target === pv) closeProject(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pv.classList.contains('open') && !lightbox.classList.contains('open')) closeProject(); });
+
 const CATEGORY_LABELS = {
   en: {
     'label-design': 'Label Design',
@@ -319,6 +409,7 @@ mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 
 // ===== Init =====
 function renderDynamicContent(){
+  renderProjects();
   renderGroupedFromManifest('hasad-root', HASAD_MANIFEST);
   renderGroupedFromManifest('movetco-local-root', MOVETCO_LOCAL_MANIFEST);
   renderOtherWorks();
@@ -326,14 +417,8 @@ function renderDynamicContent(){
 window.rerenderDynamicI18n = renderDynamicContent;
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderGallery('gallery-hasad-behance', HASAD_BEHANCE);
-  renderGallery('gallery-movetco-behance', MOVETCO_BEHANCE);
-  renderGallery('gallery-lemar-behance', LEMAR_BEHANCE);
   renderDynamicContent();
   initReveal();
   setTimeout(() => {
-    observeGalleryChildren('gallery-hasad-behance');
-    observeGalleryChildren('gallery-movetco-behance');
-    observeGalleryChildren('gallery-lemar-behance');
   }, 0);
 });
